@@ -1,0 +1,11 @@
+# Migration from original R&R Manager
+The uploaded archive consists of a SharePoint export, division/vertical grouping workbook, position master, persons JSON, Python reader, HTML generator and batch launcher. Original logic grouped roles by division/vertical/title, interpreted approval language, used document dates for a five-year refresh threshold, identified title mismatches and mapped Heads. The dashboard had a Not Created category without a reader reconciliation path. This replacement registers all active roles, so Not Created is explicit, unknown dates are not marked Current, and status is calculated from stored lifecycle + validation date.
+ 
+## Controlled migration procedure
+1. Retain an authorized backup of the original files and portal. Do not include actual masters, personal names or internal URLs in public repositories.
+2. Review the position master with the business owner; identify active roles and assign stable role codes, resolving aliases and duplicate titles within each division and vertical.
+3. Populate the canonical import template with the reviewed code, title, division, businessGroup (B2C, B2B, Technical or Enabling Functions), vertical, owner and summary. Import the workbook.
+4. Compare the SharePoint export against the active-role master using position codes and verified role identities rather than title alone. If no valid document exists, leave the role Not Created. Resolve unknown mappings in Admin Review using exception notes.
+5. For each located document, verify the in-document title, current approval version, and approval date; add an authorized HTTPS reference or PDF/DOCX upload. Start the draft, submit and validate through the portal only for new/revalidated records. The approved date is set to the actual validation date. Do not backdate by reapproving an old document.
+6. Historical migration of legacy approval dates requires a reviewed, separately authorized database migration or future migration endpoint. The generic master import intentionally does not make legacy approvals current. Compare verified counts before publishing the new portal.
+7. Obtain IT authorization before Microsoft Graph app registration, site-specific permissions, scheduled delta sync, employee directory access and automated notification delivery. This project does not connect to the live corporate tenant.

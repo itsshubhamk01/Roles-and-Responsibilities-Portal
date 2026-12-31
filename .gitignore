@@ -1,0 +1,14 @@
+.env
+**/node_modules/
+**/target/
+**/dist/
+**/data/
+*.log
+.idea/
+.vscode/
+run-ready/
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12

@@ -1,0 +1,33 @@
+name: rr_portal
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rr_portal
+      POSTGRES_USER: rr_portal
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-rr-portal-local-only}
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U rr_portal -d rr_portal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - rr_portal-db:/var/lib/postgresql/data
+  portal:
+    build: .
+    ports:
+      - "8088:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      JDBC_DATABASE_URL: jdbc:postgresql://postgres:5432/rr_portal
+      DB_USER: rr_portal
+      DB_PASSWORD: ${DB_PASSWORD:-rr-portal-local-only}
+      JWT_SECRET: ${JWT_SECRET:-}
+      SAMPLE_ACCOUNTS: ${SAMPLE_ACCOUNTS:-true}
+      PUBLIC_ACCESS: "false"
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+volumes:
+  rr_portal-db:

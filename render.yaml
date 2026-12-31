@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: rr-portal-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health/readiness
+    envVars:
+      - key: SAMPLE_ACCOUNTS
+        value: "true"
+      - key: PUBLIC_ACCESS
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JDBC_DATABASE_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=55 -XX:InitialRAMPercentage=15 -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError"
+  - type: web
+    name: rr-portal-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_PUBLIC_WORKSPACE
+        value: "true"
+      - key: VITE_API_BASE_URL
+        sync: false
